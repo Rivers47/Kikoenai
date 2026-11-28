@@ -1,10 +1,11 @@
 <template>
   <div>
-    <div class="row justify-between q-mt-lg q-ml-md">
+    <div class="row justify-between items-center q-mt-lg q-ml-md">
       <div class="col text-h5 text-weight-regular">{{ t('recentworks.recentPlayed') }}</div>
-      <q-btn flat icon="navigate_next" @click="$router.push('/history')"></q-btn>
+      <q-btn flat :icon="collapsed ? 'expand_more' : 'expand_less'" @click="toggleCollapsed" />
     </div>
     <q-virtual-scroll
+      v-show="!collapsed"
       class="q-px-sm"
       :class="{'scroll-style-change': !$q.platform.has.touch}"
       :items="works"
@@ -65,10 +66,17 @@ export default {
       works: [],
       stopLoad: false,
       isLoading: false,
+      collapsed: localStorage.recentCollapsed === '1',
     }
   },
 
   methods: {
+    toggleCollapsed() {
+      this.collapsed = !this.collapsed;
+      localStorage.recentCollapsed = this.collapsed ? '1' : '0';
+      if (!this.collapsed && this.works.length === 0) this.getHistory();
+    },
+
     async getHistory() {
       if (this.stopLoad || this.isLoading) return;
 
@@ -136,7 +144,8 @@ export default {
   },
 
   mounted() {
-    this.getHistory();
+    // the first expand loads it; no point asking while it stays folded away
+    if (!this.collapsed) this.getHistory();
   },
 }
 </script>
