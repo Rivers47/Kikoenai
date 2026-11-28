@@ -1,7 +1,7 @@
 <template>
-  <q-page class="q-pa-md">
+  <q-page>
     <!-- Title & Storage used -->
-    <div class="row items-center q-mb-sm">
+    <div class="row items-center q-px-md q-pt-md q-mb-sm">
       <span class="text-h5 text-weight-regular q-pa-xs relative-position">
         {{ t('downloads.title') }}
         <q-badge color="secondary" text-color="on-secondary" floating>{{ downloadedWorks.length }}</q-badge>
@@ -13,9 +13,9 @@
       :value="storageUsage / storageQuota"
       size="10px"
       color="primary"
-      class="q-mb-xs"
+      class="q-mx-md q-mb-xs"
     />
-    <div class="text-caption text-on-surface-variant q-mb-md">
+    <div class="text-caption text-on-surface-variant q-px-md q-mb-md">
       <span v-if="storageQuota > 0">
         {{ t('downloads.storageUsed', { used: formatBytes(storageUsage), quota: formatBytes(storageQuota) }) }}
         &middot;
@@ -29,7 +29,11 @@
 
     <template v-else>
       <!-- Sort & Display Mode -->
-      <div class="row justify-between items-center q-mb-md q-gutter-sm">
+      <div
+        ref="toolbar"
+        class="sticky-toolbar row justify-between items-center bg-surface q-px-md q-py-sm"
+        :class="{ 'sticky-toolbar--stuck': toolbarStuck }"
+      >
         <q-select
           dense
           rounded
@@ -68,7 +72,7 @@
       </div>
 
       <!-- List View -->
-      <q-list v-else-if="listMode" bordered separator>
+      <q-list v-else-if="listMode" bordered separator class="q-mx-md">
         <div v-for="work in sortedWorks" :key="work.workId">
           <WorkListItem :metadata="cardMetadata(work)" :cover-url="work.thumbUrl" :showLabel="false">
             <template v-slot:side>
@@ -125,7 +129,7 @@
       </q-list>
 
       <!-- Card View -->
-      <div v-else class="row q-col-gutter-x-md q-col-gutter-y-lg">
+      <div v-else class="row q-col-gutter-x-md q-col-gutter-y-lg q-mx-md">
         <div
           class="col-xs-12 col-sm-6 col-md-4 col-lg-3 col-xl-2"
           v-for="work in sortedWorks"
@@ -155,6 +159,7 @@ import { mapGetters, mapState } from 'vuex'
 import WorkCard from 'components/WorkCard'
 import WorkListItem from 'components/WorkListItem'
 import { uncacheFile } from '../utils/downloads'
+import StickyToolbarMixin from '../mixins/StickyToolbar.js'
 import { positionsForWork } from '../utils/positions'
 
 // Own LocalStorage keys
@@ -179,6 +184,8 @@ export default {
     return { t }
   },
   name: 'Downloads',
+
+  mixins: [StickyToolbarMixin],
 
   components: {
     WorkCard,

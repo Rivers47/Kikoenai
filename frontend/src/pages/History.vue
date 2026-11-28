@@ -1,6 +1,10 @@
 <template>
-  <q-page padding>
-    <div class="fit row wrap justify-between items-center q-px-sm q-py-sm">
+  <q-page>
+    <div
+      ref="toolbar"
+      class="sticky-toolbar row wrap justify-between items-center bg-surface q-px-md q-py-sm"
+      :class="{ 'sticky-toolbar--stuck': toolbarStuck }"
+    >
       <div class="text-h5 text-weight-regular q-pa-xs">{{ t('history.title') }}</div>
 
       <div class="col-auto row items-center">
@@ -15,7 +19,7 @@
           :options="ratingOptions"
           :option-label="humanReadableLabel"
           :label="t('history.rating')"
-          class="col-auto"
+          class="col-auto rating-select"
         />
 
         <q-btn-toggle
@@ -31,7 +35,7 @@
       </div>
     </div>
 
-    <div class="q-px-sm q-pt-md">
+    <div class="q-px-md q-pt-md">
       <q-infinite-scroll @load="onLoad" :offset="500" :disable="stopLoad">
         <div class="row justify-center text-muted" v-if="works.length === 0">{{ t('history.emptyHint') }}</div>
         <q-list bordered separator v-if="works.length">
@@ -51,6 +55,7 @@
 import { useI18n } from 'vue-i18n'
 import FavListItem from 'components/FavListItem'
 import NotifyMixin from '../mixins/Notification.js'
+import StickyToolbarMixin from '../mixins/StickyToolbar.js'
 
 // Read into the initial state: restoring these in mounted() sent a first request
 // with the defaults, so that response could win over the stored settings.
@@ -63,7 +68,7 @@ export default {
   },
   name: 'History',
 
-  mixins: [NotifyMixin],
+  mixins: [NotifyMixin, StickyToolbarMixin],
 
   components: {
     FavListItem
@@ -197,5 +202,11 @@ export default {
 <style scoped>
 .outline-style {
   border: 1px solid var(--q-color-primary);
+}
+
+/* The select shrinks to its current value, and the floating label (the longer
+   text) is what gets ellipsized when the field ends up narrower than it. */
+.rating-select {
+  min-width: 9em;
 }
 </style>
