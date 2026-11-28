@@ -181,7 +181,7 @@
               {{ t('audioplayer.moreSettings') }}
             </q-tooltip>
             <q-menu anchor="top right" self="bottom right">
-              <q-list dense style="min-width: 15rem">
+              <q-list style="min-width: 15rem">
                 <template v-if="compact || narrow">
                   <!-- Each entry appears only while its button is off the bar:
                        phones hide everything but ⋯, narrow desktop folds play
@@ -189,10 +189,6 @@
                   <q-item v-if="compact" clickable v-ripple @click="toggleQueueDialog()" v-close-popup>
                     <q-item-section avatar><q-icon name="queue_music" /></q-item-section>
                     <q-item-section>{{ t('audioplayer.switchTrack') }}</q-item-section>
-                  </q-item>
-                  <q-item v-if="compact" clickable v-ripple @click="openPanel()" v-close-popup>
-                    <q-item-section avatar><q-icon name="open_in_full" /></q-item-section>
-                    <q-item-section>{{ t('audioplayer.openPanel') }}</q-item-section>
                   </q-item>
                   <q-item v-if="compact" clickable v-ripple :disable="!hasLyric" @click="toggleLyrics()" v-close-popup>
                     <q-item-section avatar><q-icon name="closed_caption" /></q-item-section>

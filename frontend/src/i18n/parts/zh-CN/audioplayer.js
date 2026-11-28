@@ -1,5 +1,4 @@
 export default {
-  openPanel: '打开播放器',
   switchTrack: '切换曲目',
   moreSettings: '更多播放设置',
   flipLRChannel: '交换左右声道',

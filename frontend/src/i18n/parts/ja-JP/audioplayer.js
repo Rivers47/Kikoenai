@@ -1,5 +1,4 @@
 export default {
-  openPanel: 'プレイヤーを開く',
   switchTrack: 'トラックを切り替え',
   moreSettings: 'その他の再生設定',
   flipLRChannel: '左右チャンネルを入替',

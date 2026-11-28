@@ -1,5 +1,4 @@
 export default {
-  openPanel: 'Open player',
   switchTrack: 'Switch track',
   moreSettings: 'More playback settings',
   flipLRChannel: 'Swap left/right channels',
