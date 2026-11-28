@@ -38,8 +38,11 @@ export default {
     // Stuck once its top edge reaches the sticky offset: 0 while the header has
     // slid away, the header's height while it is showing.
     updateToolbarStuck () {
-      const toolbar = this.$refs.toolbar
-      if (!toolbar || this._stickyActive === false) return
+      // A ref on a component (Work.vue's q-tabs) is the instance, not the element.
+      const ref = this.$refs.toolbar
+      const toolbar = ref && (ref.$el || ref)
+      if (this._stickyActive === false) return
+      if (!toolbar || typeof toolbar.getBoundingClientRect !== 'function') return
       const offset = parseFloat(getComputedStyle(toolbar).top) || 0
       this.toolbarStuck = toolbar.getBoundingClientRect().top <= offset + 0.5
     },
