@@ -33,19 +33,39 @@
           <div class="text-center q-mb-sm">
             <span class="text-body1 slider-label-value">{{ sliderLabel }}</span>
           </div>
-          <q-slider
-            v-model="sliderValue"
-            :min="0"
-            :max="90"
-            :inner-min="5"
-            :step="5"
-            track-size="6px"
-            :markers="15"
-            :marker-labels="fnMarkerLabel"
-            snap
-            color="primary"
-            class="picker-slider"
-          />
+          <div class="row items-center no-wrap">
+            <q-btn
+              round
+              flat
+              dense
+              icon="remove"
+              color="primary"
+              :disable="sliderValue <= MINUTES_MIN"
+              @click="stepMinutes(-1)"
+            />
+            <q-slider
+              v-model="sliderValue"
+              :min="MINUTES_MIN"
+              :max="MINUTES_MAX"
+              :inner-min="MINUTES_MIN"
+              :step="MINUTES_STEP"
+              track-size="6px"
+              :markers="15"
+              :marker-labels="fnMarkerLabel"
+              snap
+              color="primary"
+              class="picker-slider col"
+            />
+            <q-btn
+              round
+              flat
+              dense
+              icon="add"
+              color="primary"
+              :disable="sliderValue >= MINUTES_MAX"
+              @click="stepMinutes(1)"
+            />
+          </div>
         </div>
 
         <!-- Tracks mode -->
@@ -53,17 +73,36 @@
           <div class="text-center q-mb-sm">
             <span class="text-body1 slider-label-value">{{ t('sleepmode.tracks', { n: trackValue }) }}</span>
           </div>
-          <q-slider
-            v-model="trackValue"
-            :min="0"
-            :max="fnGetRemainingTracks()"
-            :step="1"
-            snap
-            :markers="1"
-            color="primary"
-            class="picker-slider"
-          />
-          
+          <div class="row items-center no-wrap">
+            <q-btn
+              round
+              flat
+              dense
+              icon="remove"
+              color="primary"
+              :disable="trackValue <= 0"
+              @click="stepTracks(-1)"
+            />
+            <q-slider
+              v-model="trackValue"
+              :min="0"
+              :max="fnGetRemainingTracks()"
+              :step="1"
+              snap
+              :markers="1"
+              color="primary"
+              class="picker-slider col"
+            />
+            <q-btn
+              round
+              flat
+              dense
+              icon="add"
+              color="primary"
+              :disable="trackValue >= fnGetRemainingTracks()"
+              @click="stepTracks(1)"
+            />
+          </div>
         </div>
 
       </q-card-section>
@@ -99,10 +138,14 @@
 import { useI18n } from 'vue-i18n'
 import { mapState, mapMutations } from 'vuex'
 
+const MINUTES_MIN = 5
+const MINUTES_MAX = 90
+const MINUTES_STEP = 5
+
 export default {
   setup () {
     const { t } = useI18n() // global scope
-    return { t }
+    return { t, MINUTES_MIN, MINUTES_MAX }
   },
   name: 'SleepMode',
 
@@ -207,7 +250,8 @@ export default {
 
     open() {
       if (this.sleepMode && this.sleepModeType === 'minutes' && this.sleepStopAt) {
-        this.sliderValue = Math.round((this.sleepStopAt - Date.now()) / 60000)
+        const remaining = Math.round((this.sleepStopAt - Date.now()) / 60000)
+        this.sliderValue = Math.min(MINUTES_MAX, Math.max(MINUTES_MIN, remaining))
         this.currentMode = 'minutes'
       } else if (this.sleepMode && this.sleepModeType === 'tracks') {
         this.trackValue = this.sleepTracksLeft
@@ -253,6 +297,16 @@ export default {
 
     fnMarkerLabel(val) {
       return `${val}`
+    },
+
+    stepMinutes(delta) {
+      const next = this.sliderValue + delta * MINUTES_STEP
+      this.sliderValue = Math.min(MINUTES_MAX, Math.max(MINUTES_MIN, next))
+    },
+
+    stepTracks(delta) {
+      const next = this.trackValue + delta
+      this.trackValue = Math.min(this.fnGetRemainingTracks(), Math.max(0, next))
     },
 
     fnGetRemainingTracks() {
@@ -301,7 +355,14 @@ export default {
 .sleep-mode-dialog
   .picker-slider
     width: 100%
-    height: 12px
+    // Quasar paints the marker ticks along the rail's top edge, not its centre
+    :deep(.q-slider__markers)
+      background-position-y: center
+    // out of flow, so the box is exactly the track band and `items-center` puts
+    // the +/- buttons on the rail's axis whatever the track-size
+    :deep(.q-slider__marker-labels-container)
+      position: absolute
+      top: 100%
 
 .slider-label-value
   display: inline-block
