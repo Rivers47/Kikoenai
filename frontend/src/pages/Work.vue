@@ -7,10 +7,12 @@
          scraped description keeps the bare file tree. -->
     <q-tabs
       v-if="hasDescription"
+      ref="toolbar"
       v-model="tab"
       align="left"
       dense
-      class="q-mx-md text-primary"
+      class="sticky-toolbar bg-surface q-px-md text-primary"
+      :class="{ 'sticky-toolbar--stuck': toolbarStuck }"
     >
       <q-tab name="files" :label="t('work.tabFiles')" />
       <q-tab name="description" :label="t('work.tabDescription')" />
@@ -43,6 +45,7 @@ import WorkDetails from 'components/WorkDetails'
 import WorkTree from 'components/WorkTree'
 import WorkDescription from 'components/WorkDescription'
 import NotifyMixin from '../mixins/Notification.js'
+import StickyToolbarMixin from '../mixins/StickyToolbar.js'
 import { encodeTrackId } from '../base-path'
 import { sendOrQueue } from '../utils/outbox'
 import { positionsForWork, mergePositions, resumeSecondsFor } from '../utils/positions'
@@ -54,7 +57,7 @@ export default {
   },
   name: 'Work',
 
-  mixins: [NotifyMixin],
+  mixins: [NotifyMixin, StickyToolbarMixin],
 
   components: {
     WorkDetails,
