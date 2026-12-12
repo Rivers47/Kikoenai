@@ -33,8 +33,8 @@
     "version:sync": "node scripts/sync-version.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "concurrently": "^10.0.7"
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0"
   },
   "engines": {
     "node": ">=24.0.0"
