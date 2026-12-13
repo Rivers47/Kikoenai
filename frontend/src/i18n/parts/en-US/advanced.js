@@ -31,7 +31,7 @@ export default {
   webServerSettings: 'Web server settings',
   restartNotice: 'Changing this requires a server restart',
   auth: 'Authentication',
-  authCaption: 'Enable user authentication (cannot be changed in production)',
+  authCaption: 'Enable user authentication. Changing it takes effect after a restart.',
   gzip: 'Enable gzip',
   gzipCaption: 'Compress network traffic with gzip',
   port: 'Listen port',

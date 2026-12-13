@@ -179,7 +179,7 @@
           </q-item-section>
 
           <q-item-section avatar>
-            <q-toggle v-model="config.auth" dense :disable="config.production" />
+            <q-toggle v-model="config.auth" dense />
           </q-item-section>
         </q-item>
 

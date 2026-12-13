@@ -31,7 +31,7 @@ export default {
   webServerSettings: 'Webサーバー設定',
   restartNotice: '変更にはサーバーの再起動が必要です',
   auth: 'ユーザー認証',
-  authCaption: 'ユーザー認証を有効化（本番環境では変更不可）',
+  authCaption: 'ユーザー認証を有効化（変更は再起動後に反映）',
   gzip: 'gzipを有効化',
   gzipCaption: 'ネットワーク通信をgzipで圧縮',
   port: 'リッスンポート',

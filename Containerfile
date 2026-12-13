@@ -108,9 +108,6 @@ RUN set -eux; \
 
 FROM gcr.io/distroless/nodejs24-debian13:latest
 
-# NODE_ENV=production forces auth on (see backend/config.js) and cannot be
-# overridden via the admin config -- required so the shipped image is never
-# accidentally exposed with every /api request treated as admin.
 # KIKO_DATA_DIR contains all four persistent data folders (config/sqlite/covers/
 # images)
 ENV IS_DOCKER=true \

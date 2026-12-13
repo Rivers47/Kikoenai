@@ -31,7 +31,7 @@ export default {
   webServerSettings: 'Web 伺服器相關設定',
   restartNotice: '更改此設定需要重新啟動程式',
   auth: '使用者驗證',
-  authCaption: '是否啟用使用者驗證（生產環境下無法修改此設定）',
+  authCaption: '是否啟用使用者驗證（修改後需重新啟動生效）',
   gzip: '啟用Gzip',
   gzipCaption: '對網路傳輸啟用Gzip壓縮',
   port: '設定連接埠',

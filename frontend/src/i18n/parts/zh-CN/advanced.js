@@ -31,7 +31,7 @@ export default {
   webServerSettings: 'Web 服务器相关设置',
   restartNotice: '更改此设置需要重启程序',
   auth: '用户验证',
-  authCaption: '是否启用用户验证（生产环境下无法修改此设置）',
+  authCaption: '是否启用用户验证（修改后需重启生效）',
   gzip: '启用Gzip',
   gzipCaption: '对网络传输启用Gzip压缩',
   port: '设置端口号',

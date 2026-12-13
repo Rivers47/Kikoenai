@@ -107,6 +107,7 @@ Two modes:
 - **Auth enabled** (`config.auth: true`): a session is required. The `authenticate` middleware in `api.js` validates it on all `/api/*` routes except `POST /auth/me` (login) and `GET /health`. Socket.IO reads the same cookie off the handshake headers.
 - **Auth disabled** (`config.auth: false`): No authentication. All requests proceed as admin.
 
+
 Session details:
 
 - The client holds a 32-byte random secret; `t_session.id` stores only its SHA-256, so a leaked database file does not yield live sessions.
