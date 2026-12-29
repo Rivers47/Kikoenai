@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@quasar/extras": "^1.18.0",
-    "axios": "^1.21.1",
+    "axios": "^1.23.0",
     "plyr": "^3.8.5",
     "quasar": "^2.35.3",
     "register-service-worker": "^1.7.2",
